@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Glam Bar • Reviews</title>
+  <meta name="description" content="Read and leave reviews for The Glam Bar and Makeup by Vic VC. Real client feedback, star ratings, and photos."/>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600..900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <meta property="og:title" content="Reviews • The Glam Bar" />
+  <meta property="og:description" content="Share your glow! Leave a review for @theglambarvibe or @makeupbyvicxc." />
+  <meta property="og:image" content="assets/logo.png" />
+  <script type="application/ld+json" id="jsonld"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <img src="assets/logo.png" alt="Brand logo" class="logo"/>
+      <div>
+        <h1 id="siteTitle">The Glam Bar</h1>
+        <div class="handles" id="siteHandles"></div>
+      </div>
+    </div>
+
+    <div class="theme-toggle">
+      <button id="themeBtn" aria-label="Toggle theme">Switch Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero card">
+      <div>
+        <h2 class="headline">Client Reviews</h2>
+        <p class="sub">Real results. Real glow. Read what our clients say and share your experience.</p>
+        <p class="sub small">Reviewing for: <span id="brandList"></span></p>
+      </div>
+      <div class="rating-pill">
+        <span id="avgRating" class="rating-value">—</span>
+        <span class="stars" id="avgStars" aria-hidden="true">★★★★★</span>
+        <span class="count" id="reviewCount">0 reviews</span>
+      </div>
+    </section>
+
+    <section class="filters card">
+      <div class="filter-row">
+        <label for="sortSelect">Sort by</label>
+        <select id="sortSelect">
+          <option value="newest">Newest</option>
+          <option value="highest">Highest Rated</option>
+          <option value="lowest">Lowest Rated</option>
+        </select>
+
+        <label for="ratingFilter">Min rating</label>
+        <select id="ratingFilter">
+          <option value="0">All</option>
+          <option value="5">5★</option>
+          <option value="4">4★+</option>
+          <option value="3">3★+</option>
+        </select>
+
+        <input id="searchInput" placeholder="Search reviews… (e.g., 'customer service', 'friendly')" />
+      </div>
+    </section>
+
+    <section class="reviews card" id="reviewsSection">
+      <ul id="reviewsList" class="reviews-list" aria-live="polite"></ul>
+
+      <div class="empty" id="emptyState" hidden>
+        <p>No reviews match your filters yet.</p>
+      </div>
+
+      <div class="actions">
+        <button id="exportCsvBtn">Export CSV</button>
+      </div>
+    </section>
+
+    <section class="submit card" id="submitSection">
+      <h3>Leave a Review</h3>
+      <form id="reviewForm">
+        <div class="grid">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" placeholder="Your name" required />
+          </div>
+
+          <div class="field">
+            <label for="rating">Rating</label>
+            <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Choose a star rating"></div>
+            <input type="hidden" id="rating" name="rating" value="5" />
+          </div>
+
+          <div class="field full">
+            <label for="text">Review</label>
+            <textarea id="text" name="text" rows="4" placeholder="Tell us about your experience (customer service, cleanliness, vibe, etc.)…" required></textarea>
+          </div>
+
+          <div class="field">
+            <label for="photoUrl">Photo URL (optional)</label>
+            <input id="photoUrl" name="photoUrl" placeholder="Paste an image link"/>
+          </div>
+
+          <div class="field">
+            <label for="instagram">Instagram (optional)</label>
+            <input id="instagram" name="instagram" placeholder="@yourhandle"/>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit">Submit review</button>
+          <small>Saved locally. Use “Export CSV” to download and back up.</small>
+        </div>
+      </form>
+
+      <div class="cta">
+        <p>Tag us: <span id="ctaHandles"></span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> <span id="footerBrand">The Glam Bar</span> • All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
